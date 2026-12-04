@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>𓃥 白六復古電扇 · 愛心留言版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 懷舊、俏皮、像柑仔店掛卡
+   IDEA: 牛皮紙吊卡包裝，藍白斜紋框
+   PICTURE: 可旋轉的 3D 薄荷綠桌扇，扇葉真的會轉
+   COLOUR and TYPE: 牛皮紙底、薄荷綠主色、藏青斜紋點綴；Noto Sans TC 900
+   LAYOUT: 名稱 → 大畫面模型（底部跑馬燈）→ 收合的設定 */
+:root{color-scheme:light dark;--bg:light-dark(#e9dcc3,#1a1f1d);--card:light-dark(#d4b88c,#2b2721);--ink:light-dark(#1f2a3d,#efe6d6);--navy:light-dark(#22406e,#8fb0e0);--mint:#3fcfb2;--sub:light-dark(#5a4b36,#bfb3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:900;text-wrap:balance;letter-spacing:.02em}
+.gl{font-family:"Noto Sans Egyptian Hieroglyphs",sans-serif;font-weight:400}
+</style>
+<header class="band" style="padding-bottom:12px"><h1><span class="gl">𓃥</span> 白六復古電扇</h1></header>
+
+<style>
+.frame{padding:14px;border-radius:18px;background:repeating-linear-gradient(45deg,var(--navy) 0 10px,#fff 10px 20px)}
+.stage{position:relative;height:clamp(420px,78vh,860px);border-radius:8px;background:radial-gradient(120% 90% at 50% 30%,light-dark(#e7cfa4,#3a342b),var(--card));overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+#clk{position:absolute;top:clamp(10px,2.5vw,20px);left:clamp(12px,3vw,24px);z-index:2;pointer-events:none;color:#fff;font:700 clamp(24px,4.2vw,38px)/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;-webkit-text-stroke:1px rgba(0,0,0,.35);text-shadow:0 0 2px #000,1px 2px 3px rgba(0,0,0,.6)}
+#tk{position:absolute;left:0;right:0;bottom:0;z-index:2;height:clamp(40px,6vw,52px);display:flex;align-items:center;overflow:hidden;background:linear-gradient(#0d1b33e6,#0a1428f2);border-top:3px solid var(--mint);pointer-events:none}
+#tk[hidden]{display:none}
+#tk .lab{flex:none;height:100%;display:grid;place-items:center;padding:0 14px;background:var(--mint);color:#0c2a24;font-weight:900;font-size:clamp(14px,2.4vw,18px)}
+#tk .vw{flex:1;overflow:hidden;height:100%;display:flex;align-items:center}
+#tr{flex:none;width:max-content;display:flex;text-shadow:0 1px 2px #000;white-space:nowrap;color:#fff;font-weight:700;font-size:clamp(16px,2.8vw,22px);will-change:transform;animation:tk var(--dur,20s) linear infinite}
+#tr span{flex:none;white-space:nowrap;padding-right:2.5em}
+@keyframes tk{to{transform:translateX(-50%)}}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-weight:700}
+</style>
+<section class="band" style="padding-block:8px">
+  <div class="frame"><div class="stage" id="stage"><div id="clk" aria-label="目前時間"></div><div id="msg">載入中…</div><div id="tk"><div class="lab">留言</div><div class="vw"><div id="tr"></div></div></div></div></div>
+</section>
+
+<style>
+details.set{margin-top:14px;border:2px solid var(--ink);border-radius:14px;background:light-dark(#f6efe2,#232826)}
+.set summary{min-height:48px;display:flex;align-items:center;padding:0 18px;font-weight:700;cursor:pointer;list-style:none}
+.set summary::-webkit-details-marker{display:none}
+.set summary::after{content:"＋";margin-left:auto;font-weight:900}
+.set[open] summary::after{content:"－"}
+.set summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;padding:4px 18px 20px}
+.f{display:grid;gap:6px;font-weight:700;font-size:15px}
+.f small{font-weight:500;color:var(--sub);font-size:13px}
+textarea,input[type=range]{font:inherit;font-size:16px;width:100%}
+textarea{min-height:120px;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:light-dark(#fff,#161a19);color:var(--ink);resize:vertical}
+input[type=range]{accent-color:var(--mint);height:44px}
+input[type=color]{width:64px;height:44px;border:2px solid var(--ink);border-radius:10px;padding:2px;background:none}
+.keys{display:flex;gap:6px;flex-wrap:wrap}
+.keys button,.tg{font:inherit;font-weight:700;min-height:44px;min-width:44px;border:2px solid var(--ink);border-radius:10px;background:light-dark(#fff,#161a19);color:var(--ink);padding:0 14px;cursor:pointer}
+.keys button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--mint);color:#0c2a24}
+.keys button:focus-visible,.tg:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+</style>
+<section class="band" style="padding-top:0">
+<details class="set" id="set"><summary>設定</summary>
+<div class="grid">
+  <label class="f">跑馬燈留言<small>一行一則（預設內容為示範文字）</small><textarea id="msgs"></textarea></label>
+  <div class="f">
+    <label class="f">跑馬燈速度<input type="range" id="tks" min="40" max="240" step="10"></label>
+    <div class="keys"><button class="tg" id="tkOn" aria-pressed="true">顯示跑馬燈</button></div>
+  </div>
+  <div class="f">
+    <label class="f">愛心數量倍率<small>數量仍與風速成正比</small><input type="range" id="hd" min=".5" max="2" step=".1"></label>
+    <label class="f">愛心顏色<input type="color" id="hc"></label>
+  </div>
+  <div class="f">風速
+    <div class="keys" id="spd"><button data-s="0">停</button><button data-s="1">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
+    擺頭<div class="keys"><button class="tg" id="oscB">擺頭</button></div>
+  </div>
+</div>
+</details>
+</section>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const stage=document.getElementById('stage'),msg=document.getElementById('msg');
+const clk=document.getElementById('clk');const tick=()=>{const d=new Date();clk.textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,1000);
+if(!window.THREE){msg.textContent='3D 函式庫載入失敗，請重新整理';}else{
+msg.remove();
+const T=THREE;
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.outputEncoding=T.sRGBEncoding;
+stage.appendChild(renderer.domElement);
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(35,1,0.1,100);
+
+scene.add(new T.HemisphereLight(0xfff6e8,0x8a7350,0.75));
+const sun=new T.DirectionalLight(0xffffff,0.9);sun.position.set(4,8,6);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
+const fill=new T.DirectionalLight(0xcfe8ff,0.35);fill.position.set(-5,3,-4);scene.add(fill);
+const rim=new T.DirectionalLight(0xffe6ee,0.45);rim.position.set(-3,6,8);scene.add(rim);
+const ground=new T.Mesh(new T.PlaneGeometry(20,20),new T.ShadowMaterial({opacity:.2}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const mint=new T.MeshStandardMaterial({color:0x3fcfb2,roughness:.38,metalness:.05});
+const blade=new T.MeshStandardMaterial({color:0x3fcfb2,roughness:.45,side:T.DoubleSide,transparent:true,opacity:1});
+const gold=new T.MeshStandardMaterial({color:0xd6ad55,roughness:.28,metalness:.65,emissive:0x3a2a08});
+const black=new T.MeshStandardMaterial({color:0x1b1b1b,roughness:.6});
+const cream=new T.MeshStandardMaterial({color:0xe9e4cf,roughness:.5});
+const steel=new T.MeshStandardMaterial({color:0x8d8a80,metalness:.6,roughness:.4});
+const mk=(g,m)=>{const o=new T.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;return o};
+const lathe=(pts,m)=>mk(new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),48),m);
+
+/* 底座與鐘形頸部 */
+const fan=new T.Group();scene.add(fan);
+const base=lathe([[0,0],[1.05,0],[1.12,.06],[1.12,.17],[1.04,.22],[.93,.24],[.9,.3],[0,.3]],mint);fan.add(base);
+const foot=mk(new T.TorusGeometry(1.1,.035,8,64),steel);foot.rotation.x=Math.PI/2;foot.position.y=.03;fan.add(foot);
+const neck=lathe([[0,.28],[.87,.28],[.86,.3],[.82,.42],[.62,.6],[.42,.82],[.3,1.1],[.24,1.4],[.24,1.55],[.27,1.62],[0,1.66]],mint);fan.add(neck);
+/* 側桿開關：鐘形頸右側下方一道橫向弧形槽，側桿平行底座、沿槽逆時針（俯視）推動＝開啟並由弱到強 */
+const TS=.3,TL=1.55,LV0=.48,LVSTEP=.38; /* 槽在面向扇面的右側（+x 方向） */
+const slot=mk(new T.CylinderGeometry(.834,.856,.06,48,1,true,TS,TL),black);slot.position.y=.37;fan.add(slot);
+const lever=new T.Group();lever.position.y=.37;lever.rotation.y=LV0;fan.add(lever);
+const stem=mk(new T.BoxGeometry(.07,.045,.2),black);stem.position.z=.9;lever.add(stem);
+const tip=mk(new T.SphereGeometry(.055,16,12),black);tip.scale.set(1,.8,1);tip.position.z=1.0;lever.add(tip);
+/* 刻度銘板（對齊側桿每一格） */
+const pc=document.createElement('canvas');pc.width=1024;pc.height=160;const g=pc.getContext('2d');
+const gr=g.createLinearGradient(0,0,0,160);gr.addColorStop(0,'#f4f3ee');gr.addColorStop(.5,'#c9c7bf');gr.addColorStop(1,'#9c9a92');
+g.fillStyle=gr;g.fillRect(0,0,1024,160);g.strokeStyle='#5f5d56';g.lineWidth=8;g.strokeRect(14,14,996,132);
+g.fillStyle='#2e2d2a';g.textAlign='center';g.textBaseline='middle';
+g.font='bold 40px sans-serif';g.fillText('風　速',512,52);
+g.font='bold 44px sans-serif';['停','1','2','3'].forEach((t,i)=>g.fillText(t,(LV0+i*LVSTEP-TS)/TL*1024,112));
+const ptex=new T.CanvasTexture(pc);ptex.encoding=T.sRGBEncoding;ptex.anisotropy=4;
+const plate=mk(new T.CylinderGeometry(.61,.8,.17,48,1,true,TS,TL),new T.MeshStandardMaterial({map:ptex,metalness:.45,roughness:.35}));
+plate.position.y=.535;fan.add(plate);
+
+/* 機頭：擺頭 pivot → 仰角 tilt */
+const pivot=new T.Group();pivot.position.y=1.62;fan.add(pivot);
+const tilt=new T.Group();tilt.rotation.x=-.08;pivot.add(tilt);
+const head=new T.Group();head.position.set(0,.98,1.02);tilt.add(head);
+/* 頸頂關節＋右側仰角固定翼形鈕 */
+const joint=mk(new T.CylinderGeometry(.2,.24,.16,24),mint);joint.position.y=.06;pivot.add(joint);
+const yoke=mk(new T.BoxGeometry(.3,.46,.3),mint);yoke.position.y=.32;
+const saddle=mk(new T.CylinderGeometry(.24,.2,.08,24),mint);saddle.position.y=.54;tilt.add(saddle);tilt.add(yoke);
+const hinge=mk(new T.CylinderGeometry(.1,.1,.42,20),mint);hinge.rotation.z=Math.PI/2;hinge.position.y=.32;tilt.add(hinge);
+const wing=new T.Group();wing.position.set(.24,.32,0);tilt.add(wing);
+const wn=mk(new T.CylinderGeometry(.07,.07,.08,16),cream);wn.rotation.z=Math.PI/2;wing.add(wn);
+const wb=mk(new T.BoxGeometry(.06,.3,.1),cream);wb.position.set(.05,-.06,.08);wb.rotation.x=.9;wing.add(wb);
+/* 馬達外殼：前段圓筒＋後段蛋形，中間一道接縫 */
+const motor=lathe([[0,.06],[.28,.05],[.42,0],[.47,-.12],[.48,-.5],[.47,-.62],[.46,-.85],[.4,-1.05],[.26,-1.2],[0,-1.25]],mint);
+motor.rotation.x=Math.PI/2;motor.position.z=-.42;head.add(motor);
+const seam=mk(new T.TorusGeometry(.481,.008,6,60),steel);seam.position.z=-.42-.56;head.add(seam);
+/* 擺頭推桿：馬達後段頂部的短銷，推下＝擺頭、拉起＝停止 */
+const sleeve=mk(new T.CylinderGeometry(.05,.06,.06,20),steel);sleeve.position.set(0,.45,-1.3);head.add(sleeve);
+const rod=new T.Group();rod.position.set(0,.45,-1.3);head.add(rod);
+const shaft=mk(new T.CylinderGeometry(.028,.028,.16,14),cream);shaft.position.y=.08;rod.add(shaft);
+const cap=mk(new T.CylinderGeometry(.075,.07,.03,24),cream);cap.position.y=.17;rod.add(cap);
+/* 馬達後下方的擺頭連桿 */
+const post=mk(new T.CylinderGeometry(.035,.035,.24,12),cream);post.position.set(.02,-.5,-1.38);head.add(post);
+head.add(mk(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(.02,-.6,-1.38),new T.Vector3(.12,-.62,-1.2),new T.Vector3(.2,-.63,-.98)]),16,.014,6),steel));
+
+/* 網罩：前蓋＋後蓋，側面僅一道外圈接合 */
+const R=1.5,front=r=>.55*(1-(r/R)**2),back=r=>-.42*(1-(r/R)**2);
+const ring=(r,z,t,m=mint)=>{const o=mk(new T.TorusGeometry(r,t,10,90),m);o.position.z=z;head.add(o)};
+for(let r=.36;r<1.46;r+=.1)ring(r,front(r),.016);
+for(let r=.62;r<1.46;r+=.13)ring(r,back(r),.016);
+ring(R,0,.045);
+const spoke=(a,f,r0)=>{const pts=[];for(let i=0;i<=16;i++){const r=r0+(R-r0)*i/16;pts.push(new T.Vector3(Math.cos(a)*r,Math.sin(a)*r,f(r)))}
+  head.add(mk(new T.TubeGeometry(new T.CatmullRomCurve3(pts),32,.026,8),mint))};
+for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;spoke(a,front,.24);spoke(a,back,.44)}
+/* 外圈上的扣夾 */
+for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,c=mk(new T.BoxGeometry(.06,.07,.16),steel);c.position.set(Math.cos(a)*R,Math.sin(a)*R,0);c.rotation.z=a;head.add(c)}
+
+/* 中央徽章：金色外圈＋綠色同心紋面 */
+const badge=new T.Group();badge.position.z=front(0)+.02;head.add(badge);
+const bez=mk(new T.TorusGeometry(.23,.05,14,48),gold);bez.position.z=.03;badge.add(bez);
+const face=mk(new T.CylinderGeometry(.21,.21,.08,40),mint);face.rotation.x=Math.PI/2;badge.add(face);
+[.16,.11,.06].forEach(r=>{const o=mk(new T.TorusGeometry(r,.012,8,48),mint);o.position.z=.045;badge.add(o)});
+
+/* 扇葉 */
+const rotor=new T.Group();rotor.position.z=0;head.add(rotor);
+const hub=mk(new T.CylinderGeometry(.18,.24,.44,32),mint);hub.rotation.x=Math.PI/2;hub.position.z=-.2;rotor.add(hub);
+const sh=new T.Shape();sh.moveTo(.18,-.1);sh.bezierCurveTo(.45,-.5,1.15,-.78,1.36,-.25);sh.bezierCurveTo(1.5,.2,1.05,.62,.55,.42);sh.bezierCurveTo(.35,.32,.22,.2,.18,.1);sh.lineTo(.18,-.1);
+const bg=new T.ShapeGeometry(sh,24);
+for(let i=0;i<4;i++){const arm=new T.Group();arm.rotation.z=i*Math.PI/2;const b=mk(bg,blade);b.scale.set(.88,.88,1);b.rotation.x=.3;arm.add(b);rotor.add(arm)}
+
+/* 電源線：頸部後方穿出，垂到桌面接插頭 */
+const grom=mk(new T.TorusGeometry(.05,.02,8,20),cream);grom.position.set(0,.95,-.37);fan.add(grom);
+const cord=new T.CatmullRomCurve3([[0,.95,-.37],[0,.85,-.55],[.05,.4,-.95],[.15,.04,-1.35],[.5,.035,-1.75],[.95,.035,-1.7],[1.17,.045,-1.32]].map(p=>new T.Vector3(...p)));
+fan.add(mk(new T.TubeGeometry(cord,80,.022,8),new T.MeshStandardMaterial({color:0x8fcfb4,roughness:.55})));
+const plug=mk(new T.BoxGeometry(.12,.08,.16),cream);plug.position.set(1.17,.05,-1.23);fan.add(plug);
+[-.03,.03].forEach(x=>{const p=mk(new T.BoxGeometry(.012,.04,.08),steel);p.position.set(1.17+x,.05,-1.15);fan.add(p)});
+/* 桌上插座：插頭插在左邊孔位，右邊孔位空著 */
+const outlet=mk(new T.BoxGeometry(.5,.16,.12),cream);outlet.position.set(1.28,.08,-1.05);fan.add(outlet);
+const holeM=new T.MeshStandardMaterial({color:0x222222,roughness:.8});
+[-.03,.03].forEach(x=>{const h=new T.Mesh(new T.BoxGeometry(.014,.045,.01),holeM);h.position.set(1.4+x,.08,-1.113);fan.add(h)});
+const ring2=mk(new T.TorusGeometry(.065,.008,6,24),new T.MeshStandardMaterial({color:0xd6d0b8,roughness:.5}));ring2.position.set(1.4,.08,-1.112);fan.add(ring2);
+
+fan.position.z=.1;
+
+/* 自製軌道控制 */
+const tgt=new T.Vector3(0,1.7,0),home={th:.55,ph:1.25,d:9.4};let v={...home};const ptr=new Map();let pinch=0;
+const cv=renderer.domElement;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;
+  if(ptr.size===1){v.th-=(e.clientX-p.x)*.008;v.ph=Math.min(1.52,Math.max(.25,v.ph-(e.clientY-p.y)*.008))}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)v.d=Math.min(14,Math.max(4,v.d*pinch/d));pinch=d}});
+const up=e=>{ptr.delete(e.pointerId);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();v.d=Math.min(14,Math.max(4,v.d*(1+e.deltaY*.001)))},{passive:false});
+
+/* 控制列 */
+let lvl=0,spin=0,osc=false,ot=0;const speeds=[0,9,16,26];
+const spd=document.getElementById('spd'),oscB=document.getElementById('oscB');
+const setLvl=n=>{lvl=n;spd.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===n))};
+const setOsc=o=>{osc=o;oscB.setAttribute('aria-pressed',o)};
+spd.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLvl(+b.dataset.s)});
+oscB.addEventListener('click',()=>setOsc(!osc));
+
+/* 設定（存在本機瀏覽器） */
+const DEF={msgs:['歡迎來到白六的復古電扇','一陣涼風，一點心意','夏天就要吹電扇才對味','謝謝你今天也來吹吹風'],tks:100,on:true,hd:1,hc:'#ff5c8a'};
+let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('bai6fan-hearts')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bai6fan-hearts',JSON.stringify(cfg))}catch(e){}};
+const $=id=>document.getElementById(id),tk=$('tk'),tr=$('tr');
+const buildTicker=()=>{const list=cfg.msgs.map(m=>m.trim()).filter(Boolean);tr.textContent='';
+  for(let k=0;k<2;k++)list.forEach(m=>{const sp=document.createElement('span');sp.textContent='◆ '+m;tr.appendChild(sp)});
+  tk.hidden=!cfg.on||!list.length;$('tkOn').setAttribute('aria-pressed',cfg.on);
+  requestAnimationFrame(()=>{tr.style.setProperty('--dur',Math.max(4,tr.scrollWidth/2/cfg.tks)+'s')})};
+$('msgs').value=cfg.msgs.join('\n');$('tks').value=cfg.tks;$('hd').value=cfg.hd;$('hc').value=cfg.hc;
+$('msgs').addEventListener('input',e=>{cfg.msgs=e.target.value.split('\n');buildTicker();save()});
+$('tks').addEventListener('input',e=>{cfg.tks=+e.target.value;buildTicker();save()});
+$('tkOn').addEventListener('click',()=>{cfg.on=!cfg.on;buildTicker();save()});
+$('hd').addEventListener('input',e=>{cfg.hd=+e.target.value;save()});
+buildTicker();
+
+/* 愛心泡泡 */
+const hs=new T.Shape();hs.moveTo(0,-.5);hs.bezierCurveTo(-.15,-.36,-.55,-.15,-.55,.13);hs.bezierCurveTo(-.55,.4,-.3,.52,-.16,.5);hs.bezierCurveTo(-.06,.48,0,.41,0,.32);
+hs.bezierCurveTo(0,.41,.06,.48,.16,.5);hs.bezierCurveTo(.3,.52,.55,.4,.55,.13);hs.bezierCurveTo(.55,-.15,.15,-.36,0,-.5);
+const hg=new T.ExtrudeGeometry(hs,{depth:.22,bevelEnabled:true,bevelThickness:.16,bevelSize:.1,bevelSegments:8,curveSegments:24});hg.center();
+const hm=new T.MeshPhysicalMaterial({color:cfg.hc,roughness:.32,metalness:0,clearcoat:1,clearcoatRoughness:.08,sheen:0,emissive:cfg.hc,emissiveIntensity:.04});
+hm.color.convertSRGBToLinear();
+$('hc').addEventListener('input',e=>{cfg.hc=e.target.value;hm.color.set(cfg.hc).convertSRGBToLinear();hm.emissive.set(cfg.hc);save()});
+const pool=[],live=[];for(let i=0;i<220;i++){const m=new T.Mesh(hg,hm);m.visible=false;scene.add(m);pool.push(m)}
+const fw=new T.Vector3(),sp0=new T.Vector3();let acc=0;
+const spawn=()=>{const m=pool.pop();if(!m)return;
+  const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*1.1;
+  sp0.set(Math.cos(a)*r,Math.sin(a)*r,.7);head.localToWorld(m.position.copy(sp0));
+  head.getWorldDirection(fw);
+  const k=1.2+lvl*.7+Math.random()*.6;
+  m.userData={v:fw.clone().multiplyScalar(k).add(new T.Vector3((Math.random()-.5)*.4,.15+Math.random()*.3,(Math.random()-.5)*.4)),
+    age:0,life:3+Math.random()*1.5,s:.14+Math.random()*.14,ph:Math.random()*6,w:(Math.random()-.5)*1.2};
+  m.visible=true;live.push(m)};
+const camQ=new T.Quaternion(),zq=new T.Quaternion(),yq=new T.Quaternion(),Z=new T.Vector3(0,0,1),Y=new T.Vector3(0,1,0);
+const hearts=dt=>{acc+=dt*lvl*6*cfg.hd*Math.min(1,spin/speeds[lvl]||0);
+  while(acc>=1){acc--;spawn()}
+  camQ.copy(cam.quaternion);
+  for(let i=live.length-1;i>=0;i--){const m=live[i],u=m.userData;u.age+=dt;
+    if(u.age>=u.life){m.visible=false;live.splice(i,1);pool.push(m);continue}
+    u.v.multiplyScalar(1-dt*.45);u.v.y+=dt*.22;
+    m.position.addScaledVector(u.v,dt);m.position.x+=Math.sin(u.age*3+u.ph)*dt*.15;
+    const t=u.age/u.life,pop=Math.min(1,u.age/.25);
+    m.scale.setScalar(u.s*(1+t*.5)*pop*(t>.9?1+(t-.9)*4:1));
+    zq.setFromAxisAngle(Z,Math.sin(u.age*2+u.ph)*.35+u.w*u.age*.3);yq.setFromAxisAngle(Y,Math.sin(u.age*1.6+u.ph)*.75);m.quaternion.copy(camQ).multiply(yq).multiply(zq)}};
+/* 點模型上的側桿：逆時針推一格，到 3 再推回停；點推桿切換擺頭 */
+const ray=new T.Raycaster(),nd=new T.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;
+  const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(nd,cam);if(ray.intersectObjects(lever.children).length)setLvl((lvl+1)%4);else if(ray.intersectObjects(rod.children).length)setOsc(!osc)});
+mint.color.convertSRGBToLinear();blade.color.convertSRGBToLinear();
+
+setLvl(1);setOsc(true);lever.rotation.y=LV0+LVSTEP;rod.position.y=.4;spin=speeds[1];
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock=new T.Clock();
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);
+  spin+=(speeds[lvl]-spin)*Math.min(1,dt*1.6);rotor.rotation.z-=spin*dt;
+  blade.opacity=1-Math.min(.5,spin/50);
+  hearts(dt);
+  lever.rotation.y+=(LV0+lvl*LVSTEP-lever.rotation.y)*Math.min(1,dt*10);
+  rod.position.y+=((osc?.4:.47)-rod.position.y)*Math.min(1,dt*12);
+  if(osc){ot+=dt*.9;}pivot.rotation.y+=((osc?Math.sin(ot)*.65:0)-pivot.rotation.y)*Math.min(1,dt*3);
+  cam.position.set(tgt.x+v.d*Math.sin(v.ph)*Math.sin(v.th),tgt.y+v.d*Math.cos(v.ph),tgt.z+v.d*Math.sin(v.ph)*Math.cos(v.th));
+  cam.lookAt(tgt);renderer.render(scene,cam)});
+}}
+</script>
+</body>
+</html>
