@@ -252,13 +252,20 @@ buildTicker();
 
 /* 分享留言連結：留言存到這個頁面的共用資料，連結以 #m-編號 指向它 */
 const BASE='https://claude.ai/artifact/NKYRkKxL3f98DtsA4YUoZg';
-const dbP=(window.claude&&claude.use)?claude.use('db').catch(()=>null):Promise.resolve(null);
+const inClaude=!!(window.claude&&claude.use);
+const dbP=inClaude?claude.use('db').catch(()=>null):Promise.resolve(null);
+/* 不在 claude.ai（例如 GitHub Pages）時，留言直接編進網址 #d= */
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let t='';b.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))};
 const st=t=>{$('shSt').textContent=t};
 const clean=d=>({msgs:(Array.isArray(d.msgs)?d.msgs:[]).slice(0,30).map(m=>String(m).slice(0,200)),
   hc:/^#[0-9a-f]{6}$/i.test(d.hc)?d.hc:null,tks:Number.isFinite(d.tks)?Math.min(240,Math.max(40,d.tks)):null});
 $('share').addEventListener('click',async()=>{
   const msgs=cfg.msgs.map(m=>m.trim()).filter(Boolean).slice(0,30);
   if(!msgs.length){st('請先輸入至少一則留言');return}
+  if(!inClaude){const url=location.origin+location.pathname+'#d='+enc({msgs,hc:cfg.hc,tks:cfg.tks}),box=$('shUrl');box.value=url;
+    let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+    box.hidden=ok;st(ok?'已複製留言連結，貼給朋友就能看到這些留言':'請長按下方網址複製');if(!ok)box.select();return}
   const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
   const url=BASE+'#m-'+id,box=$('shUrl');box.value=url;
   let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch(e){}
@@ -271,14 +278,17 @@ $('share').addEventListener('click',async()=>{
 });
 $('mine').addEventListener('click',()=>{shared=null;$('shNote').hidden=true;buildTicker();
   hm.color.set(cfg.hc).convertSRGBToLinear();hm.emissive.set(cfg.hc);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
-const loadShared=async()=>{const m=/^#m-([a-z0-9]{6,20})$/.exec(location.hash);if(!m)return;
+const apply=d=>{shared=clean(d);if(!shared.msgs.length){shared=null;return}
+  if(shared.hc){hm.color.set(shared.hc).convertSRGBToLinear();hm.emissive.set(shared.hc)}
+  $('shNote').hidden=false;st('');buildTicker()};
+const loadShared=async()=>{
+  if(location.hash.startsWith('#d=')){try{apply(dec(location.hash.slice(3)))}catch(e){st('這個分享連結的內容讀不出來')}return}
+  const m=/^#m-([a-z0-9]{6,20})$/.exec(location.hash);if(!m)return;
   const db=await dbP;if(!db)return;
   const tm=setTimeout(()=>st('分享的留言暫時讀不到'),10000);
   try{const snap=await db.doc('shares/'+m[1]).get();clearTimeout(tm);
     if(!snap.exists){st('找不到這個分享連結的留言');return}
-    shared=clean(snap.data());if(!shared.msgs.length){shared=null;return}
-    if(shared.hc){hm.color.set(shared.hc).convertSRGBToLinear();hm.emissive.set(shared.hc)}
-    $('shNote').hidden=false;st('');buildTicker()}
+    apply(snap.data())}
   catch(e){clearTimeout(tm);st('分享的留言暫時讀不到')}};
 addEventListener('hashchange',loadShared);
 
