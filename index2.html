@@ -63,12 +63,20 @@ input[type=color]{width:64px;height:44px;border:2px solid var(--ink);border-radi
 .keys{display:flex;gap:6px;flex-wrap:wrap}
 .keys button,.tg{font:inherit;font-weight:700;min-height:44px;min-width:44px;border:2px solid var(--ink);border-radius:10px;background:light-dark(#fff,#161a19);color:var(--ink);padding:0 14px;cursor:pointer}
 .keys button[aria-pressed=true],.tg[aria-pressed=true]{background:var(--mint);color:#0c2a24}
+.shn{margin:0;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#shUrl{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:10px;background:light-dark(#fff,#161a19);color:var(--ink)}
 .keys button:focus-visible,.tg:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 </style>
 <section class="band" style="padding-top:0">
 <details class="set" id="set"><summary>設定</summary>
 <div class="grid">
-  <label class="f">跑馬燈留言<small>一行一則（預設內容為示範文字）</small><textarea id="msgs"></textarea></label>
+  <div class="f">
+    <label class="f">跑馬燈留言<small>一行一則（預設內容為示範文字）</small><textarea id="msgs"></textarea></label>
+    <p id="shNote" class="shn" hidden>正在看分享來的留言。<button class="tg" id="mine">改回我的留言</button></p>
+    <div class="keys"><button class="tg" id="share">複製留言連結</button></div>
+    <small id="shSt" role="status"></small>
+    <input id="shUrl" readonly hidden aria-label="留言連結">
+  </div>
   <div class="f">
     <label class="f">跑馬燈速度<input type="range" id="tks" min="40" max="240" step="10"></label>
     <div class="keys"><button class="tg" id="tkOn" aria-pressed="true">顯示跑馬燈</button></div>
@@ -230,16 +238,49 @@ const DEF={msgs:['歡迎來到白六的復古電扇','一陣涼風，一點心�
 let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('bai6fan-hearts')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('bai6fan-hearts',JSON.stringify(cfg))}catch(e){}};
 const $=id=>document.getElementById(id),tk=$('tk'),tr=$('tr');
-const buildTicker=()=>{const list=cfg.msgs.map(m=>m.trim()).filter(Boolean);tr.textContent='';
+let shared=null;
+const buildTicker=()=>{const list=(shared?shared.msgs:cfg.msgs).map(m=>String(m).trim()).filter(Boolean);tr.textContent='';
   for(let k=0;k<2;k++)list.forEach(m=>{const sp=document.createElement('span');sp.textContent='◆ '+m;tr.appendChild(sp)});
   tk.hidden=!cfg.on||!list.length;$('tkOn').setAttribute('aria-pressed',cfg.on);
-  requestAnimationFrame(()=>{tr.style.setProperty('--dur',Math.max(4,tr.scrollWidth/2/cfg.tks)+'s')})};
+  requestAnimationFrame(()=>{tr.style.setProperty('--dur',Math.max(4,tr.scrollWidth/2/((shared&&shared.tks)||cfg.tks))+'s')})};
 $('msgs').value=cfg.msgs.join('\n');$('tks').value=cfg.tks;$('hd').value=cfg.hd;$('hc').value=cfg.hc;
-$('msgs').addEventListener('input',e=>{cfg.msgs=e.target.value.split('\n');buildTicker();save()});
+$('msgs').addEventListener('input',e=>{cfg.msgs=e.target.value.split('\n');if(shared){shared=null;$('shNote').hidden=true}buildTicker();save()});
 $('tks').addEventListener('input',e=>{cfg.tks=+e.target.value;buildTicker();save()});
 $('tkOn').addEventListener('click',()=>{cfg.on=!cfg.on;buildTicker();save()});
 $('hd').addEventListener('input',e=>{cfg.hd=+e.target.value;save()});
 buildTicker();
+
+/* 分享留言連結：留言存到這個頁面的共用資料，連結以 #m-編號 指向它 */
+const BASE='https://claude.ai/artifact/NKYRkKxL3f98DtsA4YUoZg';
+const dbP=(window.claude&&claude.use)?claude.use('db').catch(()=>null):Promise.resolve(null);
+const st=t=>{$('shSt').textContent=t};
+const clean=d=>({msgs:(Array.isArray(d.msgs)?d.msgs:[]).slice(0,30).map(m=>String(m).slice(0,200)),
+  hc:/^#[0-9a-f]{6}$/i.test(d.hc)?d.hc:null,tks:Number.isFinite(d.tks)?Math.min(240,Math.max(40,d.tks)):null});
+$('share').addEventListener('click',async()=>{
+  const msgs=cfg.msgs.map(m=>m.trim()).filter(Boolean).slice(0,30);
+  if(!msgs.length){st('請先輸入至少一則留言');return}
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+  const url=BASE+'#m-'+id,box=$('shUrl');box.value=url;
+  let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch(e){}
+  st('建立連結中…');
+  const db=await dbP;
+  if(!db){st('這裡無法儲存分享的留言，請在 claude.ai 開啟此頁再試');box.hidden=true;return}
+  try{await db.doc('shares/'+id).set({msgs,hc:cfg.hc,tks:cfg.tks,at:Date.now()});
+    box.hidden=copied;st(copied?'已複製留言連結，貼給朋友就能看到這些留言':'連結已建立，請長按下方網址複製');if(!copied)box.select()}
+  catch(e){box.hidden=true;st(e&&e.code==='quota_exceeded'?'分享空間已滿，無法再建立新連結':'無法建立連結（可能沒有寫入權限），請稍後再試')}
+});
+$('mine').addEventListener('click',()=>{shared=null;$('shNote').hidden=true;buildTicker();
+  hm.color.set(cfg.hc).convertSRGBToLinear();hm.emissive.set(cfg.hc);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+const loadShared=async()=>{const m=/^#m-([a-z0-9]{6,20})$/.exec(location.hash);if(!m)return;
+  const db=await dbP;if(!db)return;
+  const tm=setTimeout(()=>st('分享的留言暫時讀不到'),10000);
+  try{const snap=await db.doc('shares/'+m[1]).get();clearTimeout(tm);
+    if(!snap.exists){st('找不到這個分享連結的留言');return}
+    shared=clean(snap.data());if(!shared.msgs.length){shared=null;return}
+    if(shared.hc){hm.color.set(shared.hc).convertSRGBToLinear();hm.emissive.set(shared.hc)}
+    $('shNote').hidden=false;st('');buildTicker()}
+  catch(e){clearTimeout(tm);st('分享的留言暫時讀不到')}};
+addEventListener('hashchange',loadShared);
 
 /* 愛心泡泡 */
 const hs=new T.Shape();hs.moveTo(0,-.5);hs.bezierCurveTo(-.15,-.36,-.55,-.15,-.55,.13);hs.bezierCurveTo(-.55,.4,-.3,.52,-.16,.5);hs.bezierCurveTo(-.06,.48,0,.41,0,.32);
@@ -248,6 +289,7 @@ const hg=new T.ExtrudeGeometry(hs,{depth:.22,bevelEnabled:true,bevelThickness:.1
 const hm=new T.MeshPhysicalMaterial({color:cfg.hc,roughness:.32,metalness:0,clearcoat:1,clearcoatRoughness:.08,sheen:0,emissive:cfg.hc,emissiveIntensity:.04});
 hm.color.convertSRGBToLinear();
 $('hc').addEventListener('input',e=>{cfg.hc=e.target.value;hm.color.set(cfg.hc).convertSRGBToLinear();hm.emissive.set(cfg.hc);save()});
+loadShared();
 const pool=[],live=[];for(let i=0;i<220;i++){const m=new T.Mesh(hg,hm);m.visible=false;scene.add(m);pool.push(m)}
 const fw=new T.Vector3(),sp0=new T.Vector3();let acc=0;
 const spawn=()=>{const m=pool.pop();if(!m)return;
